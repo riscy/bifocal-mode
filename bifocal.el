@@ -7,7 +7,7 @@
 ;; URL: https://github.com/riscy/bifocal-mode
 ;; SPDX-License-Identifier: GPL-3.0-or-later
 ;; Package-Requires: ((emacs "24.4"))
-;; Version: 0.0.7
+;; Version: 0.0.8
 
 ;;; Commentary:
 
@@ -34,7 +34,7 @@
 
 ;;; Debug:
 
-;; This version tested with Emacs 30.1
+;; This version is actively tested in Emacs 31.1
 
 ;;; Code:
 

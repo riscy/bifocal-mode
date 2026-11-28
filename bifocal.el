@@ -172,19 +172,18 @@ Return nil if the head window is not identifiable."
 (defun bifocal--move-point-down ()
   "Move the point down `bifocal-tail-size' rows, and recenter."
   (move-to-window-line -1)
-  (let ((line-move-visual t))
-    (ignore-errors (line-move bifocal-tail-size)))
+  (let ((line-move-visual t)) (line-move bifocal-tail-size 'noerror))
   (recenter -1))
 
 (defun bifocal--move-point-up (&optional home)
   "Move the point up `bifocal-tail-size' rows, and recenter.
 If HOME is non-nil, go to `point-min' instead."
-  (cond (home
-         (goto-char (point-min)))
-        ((not (bifocal--top-p))
-         (let ((line-move-visual t))
-           (ignore-errors (line-move (- bifocal-tail-size))))
-         (recenter -1))))
+  (cond
+   (home (goto-char (point-min)))
+   ((not (bifocal--top-p))
+    (let ((line-move-visual t))
+      (line-move (- bifocal-tail-size) 'noerror))
+    (recenter -1))))
 
 (defun bifocal--oriented-p (start-window dir end-window)
   "Confirm the relative position of two windows viewing one buffer.

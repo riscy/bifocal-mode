@@ -209,7 +209,8 @@ windmove) selects END-WINDOW, and both view the same buffer."
   "Ensure point is on the last line, and recenter."
   (unless (bifocal--last-line-p) (goto-char (point-max)))
   ;; `recenter'ing errors when this isn't the active buffer:
-  (ignore-errors (recenter -1))
+  (when (eq (current-buffer) (window-buffer))
+    (recenter -1))
   ;; move to the input area if we're on the output area:
   (when (eq (get-text-property (point) 'field) 'output)
     (end-of-line)))
